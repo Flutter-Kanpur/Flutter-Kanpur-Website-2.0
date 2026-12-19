@@ -9,22 +9,21 @@ const BLOGS_UPSTREAM =
 const nextConfig = {
   reactCompiler: true,
 
-images: {
+  images: {
     remotePatterns: [
+      // Supabase Storage (same rule as main)
       {
         protocol: "https",
         hostname: "wwbfhfkuaaebbfjqgddo.supabase.co",
         pathname: "/storage/v1/object/public/**",
       },
-
+      // Fallback avatars generated in community.js
       { protocol: "https", hostname: "ui-avatars.com", pathname: "/**" },
-
+      // Mock data still used across the UI
       { protocol: "https", hostname: "i.pravatar.cc", pathname: "/**" },
-      
       { protocol: "https", hostname: "picsum.photos", pathname: "/**" },
-      
+      // OAuth profile photos stored in users.photo_url
       { protocol: "https", hostname: "avatars.githubusercontent.com", pathname: "/**" },
-      
       { protocol: "https", hostname: "lh3.googleusercontent.com", pathname: "/**" },
     ],
   },

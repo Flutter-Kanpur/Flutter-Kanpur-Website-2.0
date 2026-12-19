@@ -140,11 +140,11 @@ export const useCoreTeam = () => {
     };
   }, []);
 
+  // Flat list for consumers that don't need grouping (home page strip).
   const data = useMemo(
     () => teamGroups.flatMap((g) => g.members),
     [teamGroups]
   );
 
   return { teamGroups, data, loading, error, refetch };
-
 };
