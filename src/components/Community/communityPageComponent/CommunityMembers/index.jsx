@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useRouter } from "next/navigation";
 import PrimaryButton from "@/components/buttons/PrimaryButton/PrimaryButton";
 import Image from "next/image";
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
@@ -95,6 +96,7 @@ function MemberTag({ member }) {
 }
 
 export default function MeetTheTeamSection() {
+  const router = useRouter();
   const [clusters, setClusters] = useState(fallbackClusters);
   const [allMembers, setAllMembers] = useState(initialFallbackList);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -124,7 +126,7 @@ export default function MeetTheTeamSection() {
   }, []);
 
   const handleOpenModal = () => {
-    setIsModalOpen(true);
+    router.push("/community/members");
   };
 
   return (
