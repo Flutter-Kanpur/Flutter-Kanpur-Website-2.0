@@ -12,6 +12,7 @@ export default function AppShell({ children }) {
     "/explore/forum-discussions",
     "/eventsPage",
     "/communityGuidelines",
+    "/community/ask",
     "/auth/signup",
     "/auth/login",
   ];
