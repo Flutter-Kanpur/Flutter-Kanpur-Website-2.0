@@ -311,7 +311,10 @@ export default function ProfileSidebar({ inDrawer = false, onNavigate } = {}) {
             <Collapse in={isCollapsed || isOpen} timeout="auto" unmountOnExit>
               <List disablePadding sx={{ width: "100%" }}>
                 {section.items.map((item) => {
-                  const active = pathname === item.href;
+                  const active =
+                    pathname === item.href ||
+                    (item.href === "/explore/forum-discussions" &&
+                      pathname === "/community/ask");
 
                   const button = (
                     <ListItemButton
